@@ -1,0 +1,18 @@
+# AMOSTRA SINTÉTICA — GC log fictício (formato Unified Logging, G1) para
+# demonstração e testes. Não é captura de nenhum sistema real.
+[0.512s][info][gc] Using G1
+[2.104s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 96M->24M(512M) 18.420ms
+[9.860s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 110M->31M(512M) 21.305ms
+[17.442s][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 118M->38M(512M) 19.876ms
+[25.017s][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 124M->44M(512M) 23.110ms
+[33.690s][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 132M->52M(512M) 25.940ms
+[41.205s][info][gc] GC(5) Pause Mixed (Normal) (G1 Evacuation Pause) 210M->96M(512M) 64.720ms
+[49.881s][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 168M->104M(512M) 28.315ms
+[58.330s][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 186M->118M(512M) 31.602ms
+[66.904s][info][gc] GC(8) Pause Mixed (Normal) (G1 Evacuation Pause) 264M->151M(512M) 88.450ms
+[75.612s][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 238M->166M(512M) 34.208ms
+[84.150s][info][gc] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 262M->184M(512M) 39.977ms
+[92.733s][info][gc] GC(11) Pause Full (Allocation Failure) 498M->212M(512M) 612.540ms
+[101.408s][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 298M->228M(512M) 42.664ms
+[110.026s][info][gc] GC(13) Pause Young (Normal) (G1 Evacuation Pause) 322M->246M(512M) 45.109ms
+[118.517s][info][gc] GC(14) Pause Full (System.gc()) 470M->255M(512M) 540.231ms

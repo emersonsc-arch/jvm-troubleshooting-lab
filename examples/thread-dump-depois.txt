@@ -1,0 +1,148 @@
+# AMOSTRA SINTÉTICA — segundo dump fictício, 10 s depois do primeiro.
+# Não é captura de nenhum sistema real; nomes, locks e stacks são fictícios.
+2026-01-01 10:00:10
+Full thread dump OpenJDK 64-Bit Server VM (21.0.3+9 mixed mode, sharing):
+
+"main" #1 prio=5 os_prio=0 cpu=1200.00ms elapsed=3600.00s tid=0x00007f0000001000 nid=0x1001 waiting on condition  [0x00007f0000002000]
+   java.lang.Thread.State: WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c0000001> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.park(java.base@21.0.3/LockSupport.java:371)
+        at java.util.concurrent.CountDownLatch.await(java.base@21.0.3/CountDownLatch.java:230)
+        at com.exemplo.loja.Main.main(Main.java:42)
+
+   Locked ownable synchronizers:
+        - None
+
+"order-service-1" #21 prio=5 os_prio=0 cpu=300.00ms elapsed=3600.00s tid=0x00007f0000002100 nid=0x2101 waiting for monitor entry  [0x00007f0000002200]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+        at com.exemplo.loja.PedidoService.confirmar(PedidoService.java:88)
+        - waiting to lock <0x00000000c00000b2> (a com.exemplo.loja.Estoque)
+        at com.exemplo.loja.PedidoService.processar(PedidoService.java:57)
+        - locked <0x00000000c00000a1> (a com.exemplo.loja.Pedido)
+        at com.exemplo.loja.WorkerLoop.run(WorkerLoop.java:31)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"order-service-2" #22 prio=5 os_prio=0 cpu=280.00ms elapsed=3600.00s tid=0x00007f0000002300 nid=0x2102 waiting for monitor entry  [0x00007f0000002400]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+        at com.exemplo.loja.EstoqueService.reservar(EstoqueService.java:64)
+        - waiting to lock <0x00000000c00000a1> (a com.exemplo.loja.Pedido)
+        at com.exemplo.loja.EstoqueService.processar(EstoqueService.java:40)
+        - locked <0x00000000c00000b2> (a com.exemplo.loja.Estoque)
+        at com.exemplo.loja.WorkerLoop.run(WorkerLoop.java:31)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"http-nio-8080-exec-1" #31 prio=5 os_prio=0 cpu=900.00ms elapsed=3600.00s tid=0x00007f0000003100 nid=0x3101 runnable  [0x00007f0000003200]
+   java.lang.Thread.State: RUNNABLE
+        at com.exemplo.loja.CacheCatalogo.recarregar(CacheCatalogo.java:120)
+        - locked <0x00000000c00000c3> (a com.exemplo.loja.CacheCatalogo)
+        at com.exemplo.loja.CatalogoController.listar(CatalogoController.java:55)
+        at com.exemplo.loja.DispatcherServlet.service(DispatcherServlet.java:90)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"http-nio-8080-exec-2" #32 prio=5 os_prio=0 cpu=100.00ms elapsed=3600.00s tid=0x00007f0000003300 nid=0x3102 waiting for monitor entry  [0x00007f0000003400]
+   java.lang.Thread.State: WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c00000e2> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.park(java.base@21.0.3/LockSupport.java:371)
+        at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.3/ThreadPoolExecutor.java:1062)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.3/ThreadPoolExecutor.java:1122)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"http-nio-8080-exec-3" #33 prio=5 os_prio=0 cpu=100.00ms elapsed=3600.00s tid=0x00007f0000003500 nid=0x3103 waiting for monitor entry  [0x00007f0000003600]
+   java.lang.Thread.State: WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c00000e3> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.park(java.base@21.0.3/LockSupport.java:371)
+        at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.3/ThreadPoolExecutor.java:1062)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.3/ThreadPoolExecutor.java:1122)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"http-nio-8080-exec-4" #34 prio=5 os_prio=0 cpu=100.00ms elapsed=3600.00s tid=0x00007f0000003700 nid=0x3104 waiting for monitor entry  [0x00007f0000003800]
+   java.lang.Thread.State: WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c00000e4> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.park(java.base@21.0.3/LockSupport.java:371)
+        at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.3/ThreadPoolExecutor.java:1062)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.3/ThreadPoolExecutor.java:1122)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"http-nio-8080-exec-5" #35 prio=5 os_prio=0 cpu=100.00ms elapsed=3600.00s tid=0x00007f0000003900 nid=0x3105 waiting for monitor entry  [0x00007f0000003a00]
+   java.lang.Thread.State: WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c00000e5> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.park(java.base@21.0.3/LockSupport.java:371)
+        at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.3/ThreadPoolExecutor.java:1062)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.3/ThreadPoolExecutor.java:1122)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"http-nio-8080-exec-6" #36 prio=5 os_prio=0 cpu=100.00ms elapsed=3600.00s tid=0x00007f0000003b00 nid=0x3106 waiting for monitor entry  [0x00007f0000003c00]
+   java.lang.Thread.State: WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c00000e6> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.park(java.base@21.0.3/LockSupport.java:371)
+        at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.3/ThreadPoolExecutor.java:1062)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.3/ThreadPoolExecutor.java:1122)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"worker-1" #41 prio=5 os_prio=0 cpu=50.00ms elapsed=3600.00s tid=0x00007f0000004100 nid=0x4101 waiting on condition  [0x00007f0000004200]
+   java.lang.Thread.State: WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c00000d4> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.park(java.base@21.0.3/LockSupport.java:371)
+        at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.3/ThreadPoolExecutor.java:1062)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.3/ThreadPoolExecutor.java:1122)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"worker-2" #42 prio=5 os_prio=0 cpu=50.00ms elapsed=3600.00s tid=0x00007f0000004300 nid=0x4102 waiting on condition  [0x00007f0000004400]
+   java.lang.Thread.State: WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c00000d5> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.park(java.base@21.0.3/LockSupport.java:371)
+        at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.3/ThreadPoolExecutor.java:1062)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.3/ThreadPoolExecutor.java:1122)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+
+"scheduler-1" #51 prio=5 os_prio=0 cpu=20.00ms elapsed=3610.00s tid=0x00007f0000006100 nid=0x6101 waiting on condition  [0x00007f0000006200]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+        at jdk.internal.misc.Unsafe.park(java.base@21.0.3/Native Method)
+        - parking to wait for  <0x00000000c00000f1> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+        at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.3/LockSupport.java:390)
+        at com.exemplo.loja.AgendaLoop.run(AgendaLoop.java:48)
+        at java.lang.Thread.run(java.base@21.0.3/Thread.java:1583)
+
+   Locked ownable synchronizers:
+        - None
+
+"VM Thread" os_prio=0 cpu=10.00ms elapsed=3600.00s tid=0x00007f0000005100 nid=0x5101 runnable
